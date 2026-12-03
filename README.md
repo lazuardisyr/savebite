@@ -1,75 +1,89 @@
-# SaveBite — Global Surplus Food Rescue & Distribution Platform
+# SaveBite — Global Surplus Food Rescue & Real-Time Distribution Platform
 
-SaveBite is a surplus food rescue and distribution platform connecting food businesses (restaurants, bakeries, cafes) with local communities and orphanages.
+**SaveBite** adalah aplikasi web *multi-user* berbasis arsitektur modern yang menjembatani mitra bisnis kuliner (restoran, kafe, toko roti) dengan panti asuhan maupun komunitas prasejahtera untuk menyelamatkan surplus pangan layak konsumsi sebelum melewati batas kedaluwarsa. Sistem ini dilengkapi pemetaan jaringan distribusi Kota Surabaya secara interaktif serta optimasi rute penjemputan dan pengantaran kurir secara *real-time*.
 
-- **SDG 2 (Zero Hunger)**: Redirects edible surplus meals to vulnerable communities before spoilage.
-- **SDG 12 (Responsible Consumption and Production)**: Reduces commercial food waste through expiry-prioritized distribution and real-time tracking.
+Proyek ini dikembangkan untuk memenuhi Tugas Proyek Akhir mata kuliah **Struktur Data**, Program Studi **S1 Pendidikan Teknologi Informasi, Fakultas Teknik, Universitas Negeri Surabaya (UNESA)**.
 
-Built as a Data Structures final project (**S1 Pendidikan Teknologi Informasi**) with explicit, from-scratch TypeScript implementations of 6 core Data Structures & Algorithms in `src/lib/dsa/` (zero reliance on built-in `.sort()`, `.filter()`, `.reverse()`, or SQL `ORDER BY` for core DSA operations).
+- **Live Production App:** [https://savebite-nine.vercel.app](https://savebite-nine.vercel.app)
+- **Source Code Repository:** [https://github.com/lazuardisyr/savebite](https://github.com/lazuardisyr/savebite)
+- **Kontribusi Tujuan Pembangunan Berkelanjutan (SDGs):**
+  - **SDG 2 (*Zero Hunger* / Tanpa Kelaparan):** Mempercepat penyaluran pangan bergizi layak konsumsi kepada panti asuhan dan kelompok rentan secara tepat sasaran.
+  - **SDG 12 (*Responsible Consumption and Production* / Konsumsi dan Produksi yang Bertanggung Jawab):** Menekan timbulan limbah makanan (*food waste*) perkotaan melalui manajemen stok berbasis tenggat kedaluwarsa.
 
----
-
-## Tech Stack
-
-- **Framework**: Next.js (App Router, TypeScript)
-- **Styling**: Tailwind CSS (Editorial Culinary Theme)
-- **Database**: Prisma ORM + SQLite (`prisma/dev.db`)
-- **Testing & Tooling**: `tsx`, `tsc`, `eslint`
+> **Catatan Etika & Ruang Lingkup Data:** Titik koordinat jaringan restoran, hub distribusi, dan panti asuhan di Kota Surabaya diselaraskan dari data terbuka geospasial OpenStreetMap dan geometri jalur jalan raya OSRM. Seluruh akun pengguna, transaksi donasi, dan riwayat klaim merupakan data simulasi terstruktur untuk keperluan pengujian algoritma struktur data serta menjaga privasi sesuai etika profesi teknologi informasi.
 
 ---
 
-## Installation & Running Locally
+## Anggota Kelompok & Pembimbing
 
+| No | Nama Mahasiswa | NIM | Peran Utama |
+| :--- | :--- | :--- | :--- |
+| 1 | Wafa Kasyifa Al Izza | `250509740` | |
+| 2 | Adena Fitria Nadya Jasmine | `250509740` | |
+| 3 | Lazuardi Syahrul Ramadhan | `25050974088` | |
+
+**Dosen Pengampu:** `Muhammad Sonhaji Akbar, S.Pd., M.Kom.`
+
+---
+
+## Arsitektur 6 Struktur Data Murni (`src/lib/dsa/`)
+
+Seluruh konsep struktur data diimplementasikan secara eksplisit menggunakan TypeScript sebagai modul mandiri (*Abstract Data Type*) tanpa mengganti logika inti dengan fungsi bawaan array (`.sort()`, `.filter()`, `.reverse()`) maupun pengurutan SQL (`ORDER BY`), serta dilengkapi pencatatan waktu eksekusi (`performance.now()`) untuk evaluasi performa:
+
+| No | Konsep Struktur Data | Modul & Kelas (`src/lib/dsa/`) | Implementasi dalam Alur Bisnis SaveBite | Kompleksitas Waktu (Big-O) |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Priority Queue (Min-Heap)** | `priority-queue.ts` (`ClaimPriorityQueue`) | Mengatur antrean klaim paket makanan berdasarkan prioritas waktu kedaluwarsa terdekat (`expiresAt`) serta urutan waktu masuk (`claimedAt`). | `enqueue` / `dequeue`: $O(\log n)$<br>`peek`: $O(1)$ |
+| 2 | **Doubly Linked List** | `linked-list.ts` (`FoodLinkedList`) | Mengelola daftar dinamis paket surplus makanan aktif yang terus bertambah dan berkurang saat transaksi berlangsung. | `insert` / `delete` node: $O(1)$<br>`find` / `traverse`: $O(n)$ |
+| 3 | **Stack (LIFO)** | `stack.ts` (`ActivityStack`) | Menyimpan tumpukan riwayat transaksi mitra donor untuk fitur *Undo Last Action* (pembatalan input atau koreksi stok terakhir). | `push` / `pop` / `peek`: $O(1)$ |
+| 4 | **N-ary Tree** | `tree.ts` (`DistributionTree`) | Menyusun hierarki distribusi pangan 4 tingkat (`Kota Surabaya` $\rightarrow$ `Kecamatan` $\rightarrow$ `Kelurahan` $\rightarrow$ `Kategori Pangan`). | `insertNode`: $O(1)$<br>`findNode` / `getSubtree`: $O(n)$ |
+| 5 | **Rekursif** | `recursion.ts` (`countTotalPortionsRecursive`, `searchCategoryRecursive`) | Menelusuri seluruh sub-cabang *DistributionTree* secara berulang untuk mengakumulasi total porsi tersedia dan pencarian bertingkat. | Waktu: $O(n)$<br>Ruang (*Call Stack*): $O(h)$ |
+| 6 | **Weighted Graph & Dijkstra** | `graph-dijkstra.ts` (`DistributionGraph`) | Memodelkan jaringan titik lokasi donor, hub, dan penerima di Surabaya berbobot jarak (km) guna menghitung rute penjemputan dan pengantaran tercepat. | `dijkstra` (Min-Heap): $O((V + E) \log V)$ |
+
+---
+
+## Ekosistem Multi-Peran & Fitur Aplikasi
+
+1. **Portal Autentikasi Split-Screen & Bilingual (`EN` / `ID`):**
+   - Menyediakan *1-Click Demo Login* untuk menguji ketiga peran secara langsung, formulir registrasi pengguna baru ke database PostgreSQL, serta pengalih bahasa instan Inggris–Indonesia di bilah navigasi.
+2. **Mitra Donatur (`DONOR`):**
+   - Formulir pencatatan surplus pangan (nama paket, jumlah porsi, kategori, batas jam kedaluwarsa, serta input URL gambar opsional dengan *auto-fallback* visual kategori), manajemen stok aktif via *Doubly Linked List*, dan tombol *Undo Last Action* berbasis *LIFO Stack*.
+3. **Penerima Manfaat (`RECIPIENT`):**
+   - Eksplorasi ketersediaan makanan berdasarkan hierarki wilayah & kategori (*N-ary Tree* + akumulasi porsi rekursif), dilengkapi mekanisme klaim yang otomatis masuk ke antrean prioritas (*Min-Heap Priority Queue*).
+4. **Pusat Kendali Kurir & Logistik (`COURIER_ADMIN`):**
+   - Pemrosesan antrean klaim paling mendesak (`dequeue()`), kalkulasi jalur tercepat antar titik di Kota Surabaya menggunakan *Graph Dijkstra*, serta visualisasi peta interaktif **Leaflet + OSRM** lengkap dengan simulasi pergerakan kurir (*Play / Pause / Reset*).
+5. **Laboratorium Struktur Data & Benchmark (`/dsa-lab`):**
+   - Visualisasi interaktif ke-6 struktur data secara langsung di layar serta *Algorithm Benchmark Runner* ($N = 50, 200, 1000$ data simulasi) dengan fitur ekspor **CSV & JSON** untuk kebutuhan analisis artikel ilmiah.
+
+---
+
+## Panduan Instalasi & Menjalankan Lokal
+
+### Prasyarat
+- **Node.js** versi 20 LTS atau lebih baru & **npm**.
+- Instance database **PostgreSQL** (lokal maupun *cloud* seperti Neon).
+
+### Langkah Menjalankan
 ```bash
-# 1. Install dependencies
+# 1. Clone repositori dan masuk ke direktori proyek
+git clone https://github.com/lazuardisyr/savebite.git
+cd savebite
+
+# 2. Instal seluruh dependensi
 npm install
 
-# 2. Push Prisma schema to SQLite & seed demo data
+# 3. Salin konfigurasi environment dan isi DATABASE_URL PostgreSQL Anda
+cp .env.example .env
+
+# 4. Sinkronkan skema Prisma dan isi data awal (akun demo & koordinat Surabaya)
+npx prisma generate
 npx prisma db push
 npx prisma db seed
 
-# 3. Start development server
+# 5. Jalankan unit test untuk memverifikasi 6 modul struktur data
+npx tsx src/lib/dsa/dsa.test.ts
+
+# 6. Jalankan server pengembangan lokal
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
-
----
-
-## Seeded Demo Accounts
-
-| Role | Email | Password | Dashboard |
-| :--- | :--- | :--- | :--- |
-| `DONOR` | `donor@savebite.id` | `savebite123` | `/donor` |
-| `RECIPIENT` | `recipient@savebite.id` | `savebite123` | `/recipient` |
-| `COURIER_ADMIN` | `courier@savebite.id` | `savebite123` | `/courier` |
-
----
-
-## 6 Core Data Structures & Algorithms (`src/lib/dsa/`)
-
-| # | Module | File | Time Complexity | Space Complexity | Domain Role |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Min-Heap Priority Queue** | `priority-queue.ts` | `O(log n)` enqueue/dequeue, `O(1)` peek | `O(n)` | Prioritizes food claims by nearest expiration timestamp & claim time |
-| 2 | **Doubly Linked List** | `linked-list.ts` | `O(1)` head/tail insert, `O(n)` search/delete | `O(n)` | Manages dynamic active food stock & distribution cart |
-| 3 | **LIFO Stack** | `stack.ts` | `O(1)` push/pop/peek | `O(n)` | Tracks donor/admin activity log & powers instant Undo |
-| 4 | **N-ary Distribution Tree** | `tree.ts` | `O(V)` traversal, `O(h)` insert | `O(V)` | Models `City -> District -> Subdistrict -> Food Category` hierarchy |
-| 5 | **Recursive Traversal** | `recursion.ts` | `O(V)` | `O(h)` call stack | Aggregates total available portions & searches multi-level categories |
-| 6 | **Weighted Graph + Dijkstra** | `graph-dijkstra.ts` | `O((V + E) log V)` | `O(V + E)` | Computes shortest/fastest pickup & delivery routes across Surabaya |
-
-Interactive visualizers and empirical `performance.now()` benchmarks (`N = 50, 200, 1000` with CSV/JSON export) are available at `/dsa-lab`.
-
----
-
-## Verification
-
-```bash
-# Run all 6 DSA unit tests
-npx tsx src/lib/dsa/dsa.test.ts
-
-# Type-check TypeScript
-npx tsc --noEmit
-
-# Production build
-npm run build
-```
+Buka `http://localhost:3000` di browser.
