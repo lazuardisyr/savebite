@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Fresh produce illustration">
+  <rect width="1200" height="800" fill="#FAF7F2"/>
+  <rect x="0" y="630" width="1200" height="170" fill="#231F20"/>
+  <g opacity=".16" fill="#D98A2B">
+    <circle cx="1054" cy="152" r="58"/>
+    <circle cx="142" cy="198" r="38"/>
+  </g>
+  <ellipse cx="600" cy="664" rx="440" ry="30" fill="#C85A32" opacity=".32"/>
+  <g transform="translate(220 356)">
+    <path d="M0 104h420l-42 162H42z" fill="#C85A32"/>
+    <path d="M26 104V36h368v68" fill="none" stroke="#231F20" stroke-width="12"/>
+    <path d="M74 36V0M346 36V0" stroke="#231F20" stroke-width="12" stroke-linecap="round"/>
+    <path d="M42 136h336M22 200h376" stroke="#FAF7F2" stroke-width="9" opacity=".6"/>
+    <circle cx="108" cy="108" r="62" fill="#D98A2B"/>
+    <circle cx="236" cy="96" r="74" fill="#231F20"/>
+    <circle cx="350" cy="114" r="54" fill="#D98A2B"/>
+    <path d="M108 50c10-24 34-34 52-36M236 26c14-14 32-18 44-18M350 64c8-20 24-28 38-30" fill="none" stroke="#231F20" stroke-width="8" stroke-linecap="round"/>
+    <path d="M162 96c-16 4-28 14-34 28M294 92c-18 4-32 16-38 32" fill="none" stroke="#FAF7F2" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+  </g>
+  <g transform="translate(700 382)">
+    <path d="M0 140C0 60 62 0 142 0s142 60 142 140z" fill="#D98A2B"/>
+    <path d="M84 0c0-42 26-76 58-92 32 16 58 50 58 92" fill="#C85A32"/>
+    <path d="M142 0V-86" stroke="#231F20" stroke-width="10" stroke-linecap="round"/>
+    <path d="M142-44c-34 0-56-22-58-54 34 0 56 22 58 54zM142-44c34 0 56-22 58-54-34 0-56 22-58 54z" fill="#231F20"/>
+  </g>
+  <g transform="translate(844 250)">
+    <path d="M0 92C0 36 40 0 92 0s92 36 92 92z" fill="#C85A32"/>
+    <path d="M54 0c0-26 16-46 38-56 22 10 38 30 38 56" fill="#D98A2B"/>
+    <path d="M92-56V-96" stroke="#231F20" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <text x="1112" y="756" fill="#FAF7F2" font-family="Georgia, serif" font-size="30" letter-spacing="8" text-anchor="end">PRODUCE</text>
+</svg>

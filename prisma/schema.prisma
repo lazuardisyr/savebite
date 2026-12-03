@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model LocationNode {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // DONOR | HUB | RECIPIENT
+  city        String
+  district    String
+  subdistrict String
+  lat         Float
+  lng         Float
+
+  users         User[]
+  foodItems     FoodItem[]
+  outgoingEdges RouteEdge[] @relation("FromNode")
+  incomingEdges RouteEdge[] @relation("ToNode")
+}
+
+model RouteEdge {
+  id            String @id @default(cuid())
+  fromNodeId    String
+  toNodeId      String
+  distanceKm    Float
+  travelMinutes Int
+
+  fromNode LocationNode @relation("FromNode", fields: [fromNodeId], references: [id], onDelete: Cascade)
+  toNode   LocationNode @relation("ToNode", fields: [toNodeId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id             String   @id @default(cuid())
+  name           String
+  email          String   @unique
+  passwordHash   String
+  role           String   // DONOR | RECIPIENT | COURIER_ADMIN
+  locationNodeId String?
+  createdAt      DateTime @default(now())
+
+  locationNode LocationNode? @relation(fields: [locationNodeId], references: [id])
+  foodItems    FoodItem[]
+  claims       ClaimQueue[]
+  activityLogs ActivityLog[]
+}
+
+model FoodItem {
+  id             String   @id @default(cuid())
+  title          String
+  category       String
+  imageUrl       String?
+  portions       Int
+  expiresAt      DateTime
+  status         String   @default("AVAILABLE") // AVAILABLE | CLAIMED | DISTRIBUTED
+  donorId        String
+  locationNodeId String
+  createdAt      DateTime @default(now())
+
+  donor        User         @relation(fields: [donorId], references: [id], onDelete: Cascade)
+  locationNode LocationNode @relation(fields: [locationNodeId], references: [id])
+  claims       ClaimQueue[]
+}
+
+model ClaimQueue {
+  id            String   @id @default(cuid())
+  foodItemId    String
+  recipientId   String
+  priorityScore Float
+  status        String   @default("QUEUED") // QUEUED | ASSIGNED | COMPLETED | CANCELLED
+  createdAt     DateTime @default(now())
+
+  foodItem  FoodItem @relation(fields: [foodItemId], references: [id], onDelete: Cascade)
+  recipient User     @relation(fields: [recipientId], references: [id], onDelete: Cascade)
+}
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  userId      String
+  actionType  String
+  payloadJson String
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

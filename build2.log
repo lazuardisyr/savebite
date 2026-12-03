@@ -1,0 +1,43 @@
+▲ Next.js 16.5.0 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 46ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 636ms
+  Running TypeScript ...
+  Finished TypeScript in 2.5s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/17) ...
+  Generating static pages using 11 workers (4/17) 
+  Generating static pages using 11 workers (8/17) 
+  Generating static pages using 11 workers (12/17) 
+✓ Generating static pages using 11 workers (17/17) in 672ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/auth/login
+├ ƒ /api/auth/me
+├ ƒ /api/auth/register
+├ ƒ /api/claims
+├ ƒ /api/claims/dequeue
+├ ƒ /api/food
+├ ƒ /api/food/undo
+├ ƒ /api/routes
+├ ƒ /api/routes/dijkstra
+├ ○ /courier
+├ ○ /donor
+├ ○ /dsa-lab
+└ ○ /recipient
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+---STDERR---
+npm notice run savebite@0.1.0 build
+npm notice run next build

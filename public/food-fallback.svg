@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Ilustrasi paket makanan surplus">
+  <rect width="1200" height="800" fill="#F1EADF"/>
+  <circle cx="600" cy="390" r="290" fill="#FAF7F2"/>
+  <circle cx="600" cy="390" r="218" fill="#E7E2D8"/>
+  <path d="M394 386h412c-12 148-89 238-206 238s-194-90-206-238Z" fill="#FFFFFF" stroke="#231F20" stroke-width="10"/>
+  <path d="M356 386h488c-8 34-37 56-79 56H435c-42 0-71-22-79-56Z" fill="#C85A32"/>
+  <path d="M600 214v96" stroke="#231F20" stroke-width="12" stroke-linecap="round"/>
+  <path d="M566 244c0-28 22-48 50-48 6 0 12 1 17 3-8 8-12 19-12 32 0 30-18 51-43 51-7 0-12-2-12-9v-29Z" fill="#D98A2B"/>
+  <path d="M634 252c0-25 19-44 43-44 7 0 13 2 18 5-7 7-11 17-11 29 0 27-17 46-39 46-7 0-11-3-11-10v-26Z" fill="#C85A32" opacity=".82"/>
+  <path d="M470 650h260" stroke="#231F20" stroke-width="10" stroke-linecap="round" opacity=".24"/>
+  <g fill="#231F20" opacity=".5">
+    <circle cx="600" cy="690" r="5"/>
+    <circle cx="560" cy="690" r="5"/>
+    <circle cx="640" cy="690" r="5"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Cooked meals illustration">
+  <rect width="1200" height="800" fill="#FAF7F2"/>
+  <rect x="0" y="630" width="1200" height="170" fill="#231F20"/>
+  <g opacity=".16" fill="#C85A32">
+    <circle cx="1022" cy="154" r="56"/>
+    <circle cx="158" cy="232" r="34"/>
+  </g>
+  <ellipse cx="600" cy="680" rx="360" ry="24" fill="#231F20" opacity=".18"/>
+  <circle cx="600" cy="402" r="238" fill="#231F20"/>
+  <circle cx="600" cy="402" r="214" fill="#FAF7F2"/>
+  <circle cx="600" cy="402" r="176" fill="#D98A2B"/>
+  <path d="M440 360c8-78 70-136 150-142 32 44 42 94 28 138-64 16-124 18-178 4z" fill="#FAF7F2"/>
+  <path d="M468 352c22-42 62-68 110-70" fill="none" stroke="#E7E2D8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M590 448c52-38 124-32 168 14 12 48-30 92-84 96-62 4-108-42-84-110z" fill="#C85A32"/>
+  <path d="M610 470c38-20 82-18 116 4M606 500c34-16 74-14 106 6" fill="none" stroke="#FAF7F2" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+  <path d="M392 430c32-22 76-18 98 14 18 30 4 66-32 76-40 10-78-18-82-52-2-16 5-28 16-38z" fill="#FAF7F2" stroke="#E7E2D8" stroke-width="6"/>
+  <circle cx="436" cy="458" r="27" fill="#D98A2B"/>
+  <g fill="#231F20">
+    <path d="M520 420c18-10 46-10 64 0l-8 36c-16 8-32 8-48 0z"/>
+    <circle cx="414" cy="376" r="5"/>
+    <circle cx="474" cy="340" r="4"/>
+    <circle cx="686" cy="386" r="5"/>
+    <circle cx="728" cy="514" r="4"/>
+    <circle cx="456" cy="528" r="4"/>
+  </g>
+  <g fill="#FAF7F2">
+    <circle cx="650" cy="342" r="4"/>
+    <circle cx="706" cy="438" r="4"/>
+    <circle cx="520" cy="500" r="4"/>
+  </g>
+  <g transform="translate(744 246)">
+    <path d="M0 24l22 118c4 24 22 40 44 40s40-16 44-40L132 24" fill="none" stroke="#231F20" stroke-width="11" stroke-linecap="round"/>
+    <path d="M8 24v-44M124 24v-44M8-20h116" stroke="#231F20" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <g stroke="#231F20" stroke-width="8" stroke-linecap="round" fill="none" opacity=".65">
+    <path d="M492 174c-14-30 18-46 4-76"/>
+    <path d="M600 154c-14-30 18-46 4-76"/>
+    <path d="M708 174c-14-30 18-46 4-76"/>
+  </g>
+  <text x="1112" y="756" fill="#FAF7F2" font-family="Georgia, serif" font-size="30" letter-spacing="8" text-anchor="end">MEALS</text>
+</svg>

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #231F20;
+  --surface: #FFFFFF;
+  --border-stone: #E7E2D8;
+  --accent-terracotta: #C85A32;
+  --accent-ochre: #D98A2B;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-stone: var(--border-stone);
+  --color-terracotta: var(--accent-terracotta);
+  --color-ochre: var(--accent-ochre);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* First-paint guard: hide the splash before hydration when this session already saw it. */
+html[data-intro-seen] .savebite-splash {
+  display: none !important;
+}
+
+html {
+  scroll-padding-top: 72px;
+}
+
+::selection {
+  background: #c85a3226;
+  color: var(--foreground);
+}
+
+/* Leaflet: keep street tiles inside the editorial neutral ramp. */
+.leaflet-container {
+  background: #ece6da;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  z-index: 0;
+}
+
+.leaflet-container a {
+  color: #c85a32;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: rgba(35, 31, 32, 0.55) !important;
+  font-size: 9px !important;
+}
+
+.leaflet-control-attribution a {
+  color: rgba(35, 31, 32, 0.7) !important;
+}
+
+.leaflet-control-zoom a {
+  border-color: #e7e2d8 !important;
+  color: #231f20 !important;
+}
+
+.leaflet-bar {
+  border: 1px solid #e7e2d8 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(35, 31, 32, 0.08) !important;
+}
+
+.savebite-map-icon,
+.savebite-courier-icon {
+  background: transparent;
+  border: none;
+}
+
+.savebite-tooltip {
+  border: 1px solid #e7e2d8 !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  color: #231f20 !important;
+  box-shadow: 0 2px 8px rgba(35, 31, 32, 0.1) !important;
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+  padding: 4px 7px !important;
+}
+
+.savebite-tooltip::before {
+  display: none !important;
+}
