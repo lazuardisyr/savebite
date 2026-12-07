@@ -18,8 +18,8 @@ Proyek ini dikembangkan untuk memenuhi Tugas Proyek Akhir mata kuliah **Struktur
 
 | No | Nama Mahasiswa | NIM | Peran Utama |
 | :--- | :--- | :--- | :--- |
-| 1 | Wafa Kasyifa Al Izza | `250509740` | |
-| 2 | Adena Fitria Nadya Jasmine | `250509740` | |
+| 1 | Wafa Kasyifa Al Izza | `25050974099` | |
+| 2 | Adena Fitria Nadya Jasmine | `25050974092` | |
 | 3 | Lazuardi Syahrul Ramadhan | `25050974088` | |
 
 **Dosen Pengampu:** `Muhammad Sonhaji Akbar, S.Pd., M.Kom.`
@@ -87,3 +87,15 @@ npm run dev
 ```
 
 Buka `http://localhost:3000` di browser.
+
+---
+
+## Matriks Skenario Pengujian Terverifikasi
+
+| Skenario Pengujian | Modul Terkait | Hasil yang Diharapkan | Status |
+| :--- | :--- | :--- | :--- |
+| Input 2 paket pangan baru -> klik Undo Last Action | `FoodLinkedList` & `ActivityStack` | Paket kedua dibatalkan sesuai prinsip LIFO (`pop()`), stok tersinkron ulang di database. | Terverifikasi |
+| Klaim 2 paket dengan selisih jam basi berbeda | `ClaimPriorityQueue` | Paket dengan waktu kedaluwarsa paling dekat menempati posisi teratas (*root* Min-Heap) saat di-`dequeue()`. | Terverifikasi |
+| Filter wilayah kecamatan hingga kategori makanan | `DistributionTree` & `recursion.ts` | Fungsi rekursif menjumlahkan total porsi dari seluruh simpul daun ke simpul induk secara akurat. | Terverifikasi |
+| Kalkulasi rute penjemputan Restoran -> Panti Asuhan | `DistributionGraph` (`dijkstra`) | Sistem menemukan urutan simpul dengan total jarak (km) terpendek dan menggambar rute kurir di peta Surabaya. | Terverifikasi |
+| Uji beban simulasi dataset $N = 50, 200, 1000$ | `/dsa-lab` Benchmark Runner | Waktu eksekusi (`ms`) tercatat konsisten dengan pertumbuhan kompleksitas Big-O dan berhasil diunduh ke CSV/JSON. | Terverifikasi |
