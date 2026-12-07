@@ -26,9 +26,108 @@ body {
   color: var(--foreground);
 }
 
-/* First-paint guard: hide the splash before hydration when this session already saw it. */
-html[data-intro-seen] .savebite-splash {
-  display: none !important;
+/* Splash logo: the exact same SVG marks render progressively, then settle. */
+.savebite-splash-logo .sb-rim,
+.savebite-splash-logo .sb-dome,
+.savebite-splash-logo .sb-route {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: savebite-logo-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.savebite-splash-logo .sb-rim {
+  animation-delay: 0.05s;
+}
+
+.savebite-splash-logo .sb-bowl {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: savebite-logo-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+.savebite-splash-logo .sb-dome {
+  animation-delay: 0.32s;
+  animation-duration: 0.9s;
+}
+
+.savebite-splash-logo .sb-route {
+  animation-delay: 1s;
+  animation-duration: 0.5s;
+}
+
+.savebite-splash-logo .sb-node-l,
+.savebite-splash-logo .sb-node-r {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: savebite-logo-node 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.savebite-splash-logo .sb-node-l {
+  animation-delay: 1.1s;
+}
+
+.savebite-splash-logo .sb-node-r {
+  animation-delay: 1.2s;
+}
+
+@keyframes savebite-logo-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes savebite-logo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes savebite-logo-node {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  80% {
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .savebite-splash-logo .sb-rim,
+  .savebite-splash-logo .sb-dome,
+  .savebite-splash-logo .sb-route,
+  .savebite-splash-logo .sb-bowl,
+  .savebite-splash-logo .sb-node-l,
+  .savebite-splash-logo .sb-node-r {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
 }
 
 html {

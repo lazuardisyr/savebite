@@ -1,11 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
-  <rect width="128" height="128" rx="24" fill="#FAF7F2"/>
-  <g transform="translate(6 4)">
-    <path d="M20 88H116" stroke="#231F20" stroke-width="7" stroke-linecap="round"/>
-    <path d="M29 91C41 109 95 109 107 91" stroke="#231F20" stroke-width="10" stroke-linecap="round"/>
-    <path d="M26 88C28 52 44 25 64 25C84 25 100 52 102 88" stroke="#C85A32" stroke-width="8" stroke-linecap="round"/>
-    <path d="M48 54C48 40 60 36 68 44C76 52 72 62 61 63" stroke="#231F20" stroke-width="3.5" stroke-linecap="round"/>
-    <circle cx="55" cy="59" r="13" fill="#C85A32"/>
-    <circle cx="74" cy="55" r="13" fill="#231F20"/>
-  </g>
+  <path d="M18 91H110" stroke="#2D1810" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M32 96H96C96 96 94 104 88 108H40C34 104 32 96 32 96Z" fill="#2D1810"/>
+  <path d="M30 84C30 48 45 22 64 22C83 22 98 48 98 84" stroke="#C85A32" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M52 58C52 42 76 70 76 54" stroke="#2D1810" stroke-width="6.5" stroke-linecap="round"/>
+  <circle cx="52" cy="58" r="8.5" fill="#C85A32"/>
+  <circle cx="76" cy="54" r="8.5" fill="#2D1810"/>
 </svg>

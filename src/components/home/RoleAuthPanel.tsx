@@ -1,10 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/lib/i18n/context';
 import { Icon, type IconName } from '@/components/ui/Icon';
+import { SaveBiteLogo } from '@/components/ui/SaveBiteLogo';
 
 type Role = 'DONOR' | 'RECIPIENT' | 'COURIER_ADMIN';
 
@@ -102,14 +102,7 @@ export function RoleAuthPanel() {
   return (
     <div className="w-full max-w-[520px]">
       <div className="rounded-2xl border border-stone bg-surface p-6 shadow-[0_4px_20px_-4px_rgba(35,31,32,0.07)] transition-[box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-6px_rgba(35,31,32,0.12)] sm:p-8">
-        <Image
-          src="/images/savebite-logo.png"
-          alt="SaveBite"
-          width={96}
-          height={96}
-          priority
-          className="h-20 w-20 rounded-xl"
-        />
+        <SaveBiteLogo className="h-20 w-20 text-[#2D1810]" />
         <p className="mt-3 font-mono text-[10px] tracking-[0.08em] text-terracotta">
           {t.home.auth.eyebrow}
         </p>

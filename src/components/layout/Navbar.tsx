@@ -1,10 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useI18n } from '@/lib/i18n/context';
+import { SaveBiteLogo } from '@/components/ui/SaveBiteLogo';
 
 interface NavUser {
   id: string;
@@ -46,14 +46,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center gap-2.5">
-            <Image
-              src="/images/savebite-icon.svg"
-              alt=""
-              width={32}
-              height={32}
-              priority
-              className="h-8 w-8 shrink-0 rounded-md"
-            />
+            <SaveBiteLogo className="h-8 w-8 shrink-0 text-[#2D1810]" />
             <span className="flex items-baseline gap-2">
               <span className="font-serif text-xl font-bold tracking-tight text-foreground">
                 {t.brand}
