@@ -53,26 +53,6 @@ export function RoleAuthPanel() {
     router.refresh();
   };
 
-  const handleDemoLogin = async () => {
-    setError('');
-    setLoading(true);
-    try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ demoRole: selectedRole }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || t.common.error);
-      setUser(data.user);
-      goToRole(selectedRole);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t.common.error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError('');
@@ -81,7 +61,7 @@ export function RoleAuthPanel() {
       const endpoint = mode === 'login' ? '/api/auth/login' : '/api/auth/register';
       const payload =
         mode === 'login'
-          ? { email, password }
+          ? { email, password, role: selectedRole }
           : { name, email, password, role: selectedRole };
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -189,26 +169,7 @@ export function RoleAuthPanel() {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleDemoLogin}
-          disabled={loading}
-          className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-terracotta px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B04C29] disabled:opacity-60"
-        >
-          {loading ? t.home.auth.demoLoading : t.home.auth.demoButton}
-          {!loading && <Icon name="arrow" size={16} />}
-        </button>
-        <p className="mt-2 text-center font-mono text-[10px] text-foreground/45">
-          {t.home.auth.demoHint}
-        </p>
-
-        <div className="my-5 flex items-center gap-3">
-          <span className="h-px flex-1 bg-stone" />
-          <span className="font-mono text-[10px] text-foreground/40">{t.home.auth.or}</span>
-          <span className="h-px flex-1 bg-stone" />
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} className="mt-6 space-y-3">
           {mode === 'register' && (
             <div>
               <label
@@ -243,7 +204,7 @@ export function RoleAuthPanel() {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder={t.home.auth.emailPlaceholder}
+              placeholder={t.home.auth.emailPlaceholders[selectedRole]}
               className="mt-1 w-full rounded-md border border-stone bg-background px-3 py-2 text-sm text-foreground placeholder:text-foreground/35 focus:border-terracotta focus:outline-none focus:ring-1 focus:ring-terracotta/20"
             />
           </div>

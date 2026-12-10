@@ -5,26 +5,27 @@ import { hashPassword, setSessionCookie } from '@/lib/auth';
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { email, password, demoRole } = body as {
+    const { email, password, role } = body as {
       email?: string;
       password?: string;
-      demoRole?: 'DONOR' | 'RECIPIENT' | 'COURIER_ADMIN';
+      role?: 'DONOR' | 'RECIPIENT' | 'COURIER_ADMIN';
     };
 
-    let user;
-    if (demoRole) {
-      user = await prisma.user.findFirst({ where: { role: demoRole } });
-      if (!user) {
-        return NextResponse.json({ error: 'Demo user not found' }, { status: 404 });
-      }
-    } else {
-      if (!email || !password) {
-        return NextResponse.json({ error: 'Email and password required' }, { status: 400 });
-      }
-      user = await prisma.user.findUnique({ where: { email } });
-      if (!user || user.passwordHash !== hashPassword(password)) {
-        return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
-      }
+    if (!email || !password || !role) {
+      return NextResponse.json(
+        { error: 'Email, password, and role required' },
+        { status: 400 }
+      );
+    }
+    const user = await prisma.user.findUnique({ where: { email } });
+    if (!user || user.passwordHash !== hashPassword(password)) {
+      return NextResponse.json({ error: 'Invalid credentials' }, { status: 401 });
+    }
+    if (user.role !== role) {
+      return NextResponse.json(
+        { error: 'Account role does not match the selected role' },
+        { status: 403 }
+      );
     }
 
     const sessionUser = {

@@ -295,8 +295,8 @@ async function main() {
   const donor = await prisma.user.create({
     data: {
       name: 'Bistro Nusantara',
-      email: 'donor@savebite.local',
-      passwordHash: hashPassword('savebite123'),
+      email: 'donor@gmail.com',
+      passwordHash: hashPassword('12345678'),
       role: 'DONOR',
       locationNodeId: created.d1.id,
     },
@@ -305,8 +305,8 @@ async function main() {
   const recipient = await prisma.user.create({
     data: {
       name: 'Panti Asuhan Harapan',
-      email: 'recipient@savebite.local',
-      passwordHash: hashPassword('savebite123'),
+      email: 'recipient@gmail.com',
+      passwordHash: hashPassword('12345678'),
       role: 'RECIPIENT',
       locationNodeId: created.r1.id,
     },
@@ -315,8 +315,8 @@ async function main() {
   const courierAdmin = await prisma.user.create({
     data: {
       name: 'SaveBite Dispatch',
-      email: 'courier@savebite.local',
-      passwordHash: hashPassword('savebite123'),
+      email: 'courier@gmail.com',
+      passwordHash: hashPassword('12345678'),
       role: 'COURIER_ADMIN',
       locationNodeId: created.h1.id,
     },
