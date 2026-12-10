@@ -46,3 +46,7 @@ prisma/*.db-shm
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# agent instruction files (local only)
+AGENTS.md
+CLAUDE.md
