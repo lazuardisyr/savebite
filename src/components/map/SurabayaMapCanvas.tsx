@@ -141,6 +141,12 @@ export default function SurabayaMapCanvas({
     [pathNodes]
   );
 
+  const nodeIcons = useMemo(() => {
+    const icons = new Map<string, L.DivIcon>();
+    for (const node of nodes) icons.set(node.id, createNodeIcon(node));
+    return icons;
+  }, [nodes]);
+
   const fallbackInfo = useMemo<RouteInfo>(() => {
     let distanceKm = 0;
     for (let i = 1; i < fallbackCoordinates.length; i++) {
@@ -219,20 +225,17 @@ export default function SurabayaMapCanvas({
     const tick = (now: number) => {
       const delta = Math.min(0.1, (now - lastTime) / 1000);
       lastTime = now;
-      setProgress((current) => {
-        const next = current + (delta / simulationSeconds) * speed;
-        if (next >= 1) {
-          setPlaying(false);
-          return 1;
-        }
-        return next;
-      });
+      setProgress((current) => Math.min(1, current + (delta / simulationSeconds) * speed));
       frame = requestAnimationFrame(tick);
     };
 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [playing, speed, routeCoordinates.length]);
+
+  useEffect(() => {
+    if (playing && progress >= 1) setPlaying(false);
+  }, [playing, progress]);
 
   const courier = useMemo(
     () => pointAlongRoute(routeCoordinates, progress),
@@ -306,7 +309,7 @@ export default function SurabayaMapCanvas({
             <Marker
               key={node.id}
               position={[node.lat, node.lng]}
-              icon={createNodeIcon(node)}
+              icon={nodeIcons.get(node.id) ?? createNodeIcon(node)}
               opacity={pathNodeIds.length === 0 || pathSet.has(node.id) ? 1 : 0.62}
             >
               <Tooltip

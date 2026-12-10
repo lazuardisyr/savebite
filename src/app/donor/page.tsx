@@ -17,10 +17,11 @@ interface FoodItemDTO {
   locationNode?: { name: string; district: string };
 }
 
-const CATEGORIES = ['Bakery', 'Cooked Meals', 'Beverages', 'Produce', 'Pastry'];
+const CATEGORIES = ['Bakery', 'Cooked Meals', 'Beverages', 'Produce', 'Pastry', 'Dairy'];
 
 export default function DonorPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const dateLocale = locale === 'id' ? 'id-ID' : 'en-US';
   const [items, setItems] = useState<FoodItemDTO[]>([]);
   const [execMs, setExecMs] = useState<number | null>(null);
   const [title, setTitle] = useState('');
@@ -62,6 +63,7 @@ export default function DonorPage() {
         body: JSON.stringify({ title, category, imageUrl, portions, expiresInHours }),
       });
       const data = await res.json();
+      if (res.status === 401) throw new Error(t.donor.loginRequired);
       if (!res.ok) throw new Error(data.error || t.common.error);
       setTitle('');
       setImageUrl('');
@@ -317,7 +319,11 @@ export default function DonorPage() {
                       {item.locationNode?.name ?? 'Surabaya'}
                     </p>
                     <p className="mt-auto border-t border-stone/70 pt-3 font-mono text-[10px] text-foreground/55">
-                      {t.donor.expiresAt}: {new Date(item.expiresAt).toLocaleString()}
+                      {t.donor.expiresAt}:{' '}
+                      {new Date(item.expiresAt).toLocaleString(dateLocale, {
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                      })}
                     </p>
                   </div>
                 </motion.div>

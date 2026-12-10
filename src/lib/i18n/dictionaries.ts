@@ -258,6 +258,7 @@ export const dictionaries = {
       status: 'Status',
       expiresAt: 'Expires',
       dsaMetric: 'DSA Execution',
+      loginRequired: 'Sign in as a donor to publish surplus food.',
     },
     recipient: {
       title: 'Recipient Distribution Explorer',
@@ -270,6 +271,9 @@ export const dictionaries = {
       claimBtn: 'Claim Package',
       claimed: 'Claimed',
       noItems: 'No available packages match this filter.',
+      activeFilter: 'Active filter',
+      clearFilter: 'Clear filter',
+      loginRequired: 'Sign in as a recipient to claim this package.',
     },
     courier: {
       title: 'Courier Dispatch & Route Optimizer',
@@ -551,6 +555,7 @@ export const dictionaries = {
       status: 'Status',
       expiresAt: 'Kedaluwarsa',
       dsaMetric: 'Eksekusi DSA',
+      loginRequired: 'Masuk sebagai donatur untuk memublikasikan makanan surplus.',
     },
     recipient: {
       title: 'Eksplorasi Distribusi Penerima',
@@ -563,6 +568,9 @@ export const dictionaries = {
       claimBtn: 'Klaim Paket',
       claimed: 'Diklaim',
       noItems: 'Tidak ada paket tersedia untuk filter ini.',
+      activeFilter: 'Filter aktif',
+      clearFilter: 'Hapus filter',
+      loginRequired: 'Masuk sebagai penerima untuk mengklaim paket ini.',
     },
     courier: {
       title: 'Pengiriman Kurir & Optimasi Rute',

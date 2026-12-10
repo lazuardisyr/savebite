@@ -35,7 +35,8 @@ interface DijkstraResultDTO {
 }
 
 export default function CourierPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const dateLocale = locale === 'id' ? 'id-ID' : 'en-US';
   const [claims, setClaims] = useState<ClaimItemDTO[]>([]);
   const [queueMs, setQueueMs] = useState<number | null>(null);
   const [nodes, setNodes] = useState<LocationNodeDTO[]>([]);
@@ -62,8 +63,10 @@ export default function CourierPage() {
       const list: LocationNodeDTO[] = data.nodes ?? [];
       setNodes(list);
       if (list.length >= 2) {
-        setFromNodeId(list[0].id);
-        setToNodeId(list[list.length - 1].id);
+        const firstDonor = list.find((node) => node.type === 'DONOR');
+        const recipients = list.filter((node) => node.type === 'RECIPIENT');
+        setFromNodeId(firstDonor?.id ?? list[0].id);
+        setToNodeId(recipients[recipients.length - 1]?.id ?? list[list.length - 1].id);
       }
     }
   }, []);
@@ -215,7 +218,10 @@ export default function CourierPage() {
                     </p>
                   </div>
                   <span className="font-mono text-[11px] text-foreground/60">
-                    {new Date(claim.expiresAt).toLocaleTimeString()}
+                    {new Date(claim.expiresAt).toLocaleTimeString(dateLocale, {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
                   </span>
                 </div>
               ))}

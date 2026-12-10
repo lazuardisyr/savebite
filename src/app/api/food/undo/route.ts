@@ -12,6 +12,7 @@ export async function POST() {
 
     const logs = await prisma.activityLog.findMany({
       where: { userId: user.id },
+      orderBy: { createdAt: 'asc' },
     });
 
     if (logs.length === 0) {

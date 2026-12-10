@@ -5,16 +5,21 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ClaimPriorityQueue, ClaimQueueItem } from '@/lib/dsa/priority-queue';
 import { BigOCard } from './BigOCard';
 
-const BASE_TIME = 1764720000000;
+function initialItems(now: number): ClaimQueueItem[] {
+  return [
+    { id: 'c1', foodItemId: 'Artisan Bread Box (12)', recipientId: 'r1', expiresAt: now + 2 * 3600000, claimedAt: now - 5000, portions: 12 },
+    { id: 'c2', foodItemId: 'Chicken Bento (25)', recipientId: 'r2', expiresAt: now + 1 * 3600000, claimedAt: now - 3000, portions: 25 },
+    { id: 'c3', foodItemId: 'Fresh Salad (18)', recipientId: 'r1', expiresAt: now + 4 * 3600000, claimedAt: now - 1000, portions: 18 },
+  ];
+}
 
-const INITIAL_ITEMS: ClaimQueueItem[] = [
-  { id: 'c1', foodItemId: 'f1', recipientId: 'r1', expiresAt: BASE_TIME + 2 * 3600000, claimedAt: BASE_TIME - 5000, portions: 12 },
-  { id: 'c2', foodItemId: 'f2', recipientId: 'r2', expiresAt: BASE_TIME + 1 * 3600000, claimedAt: BASE_TIME - 3000, portions: 25 },
-  { id: 'c3', foodItemId: 'f3', recipientId: 'r1', expiresAt: BASE_TIME + 4 * 3600000, claimedAt: BASE_TIME - 1000, portions: 18 },
-];
+// Module scope keeps the value stable for SSR/prerender; render must not read Date.now().
+const INITIAL_NOW = Date.now();
+const INITIAL_ITEMS = initialItems(INITIAL_NOW);
 
 export function PriorityQueueVisualizer() {
   const [items, setItems] = useState<ClaimQueueItem[]>(INITIAL_ITEMS);
+  const [nowMs, setNowMs] = useState(INITIAL_NOW);
   const [title, setTitle] = useState('Bento Box (10)');
   const [hours, setHours] = useState(1.5);
   const [lastOp, setLastOp] = useState<string>('Initialized Min-Heap with 3 claims');
@@ -30,12 +35,14 @@ export function PriorityQueueVisualizer() {
 
   const handleEnqueue = () => {
     if (!title.trim()) return;
+    const now = Date.now();
+    setNowMs(now);
     const newItem: ClaimQueueItem = {
-      id: `c_${Date.now()}`,
+      id: `c_${now}`,
       foodItemId: title.trim(),
       recipientId: 'r_demo',
-      expiresAt: Date.now() + Math.max(0.2, hours) * 3600000,
-      claimedAt: Date.now(),
+      expiresAt: now + Math.max(0.2, hours) * 3600000,
+      claimedAt: now,
       portions: 10,
     };
     const nextPq = buildHeap(items);
@@ -109,7 +116,7 @@ export function PriorityQueueVisualizer() {
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout">
               {heapNodes.map((node, idx) => {
-                const hrsLeft = Math.max(0, (node.expiresAt - BASE_TIME) / 3600000).toFixed(1);
+                const hrsLeft = Math.max(0, (node.expiresAt - nowMs) / 3600000).toFixed(1);
                 return (
                   <motion.div
                     layout

@@ -138,8 +138,11 @@ export function BenchmarkRunner() {
     const a = document.createElement('a');
     a.href = url;
     a.download = filename;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    // keep the object URL alive until the browser has started the download
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
   };
 
   const handleExportCSV = () => {

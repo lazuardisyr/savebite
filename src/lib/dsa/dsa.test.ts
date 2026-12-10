@@ -93,6 +93,10 @@ import { DistributionGraph } from "./graph-dijkstra";
   assert.equal(bakeryMatches.result.length, 1);
   assert.equal(bakeryMatches.result[0].id, "cat-bakery-1");
   assert.ok(bakeryMatches.durationMs >= 0);
+
+  // category lookup must ignore case and surrounding whitespace
+  assert.equal(searchCategoryRecursive(tree.root, "  BAKERY  ").result.length, 1);
+  assert.equal(searchCategoryRecursive(tree.root, "Cooked ").result.length, 1);
 }
 
 // 6. Graph + Dijkstra

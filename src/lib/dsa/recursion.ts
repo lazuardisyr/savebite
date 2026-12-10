@@ -18,7 +18,7 @@ function collectByCategory(
   categoryNameLower: string,
   matches: HierarchyNode[]
 ): void {
-  if (node.level === "CATEGORY" && node.name.toLowerCase() === categoryNameLower) {
+  if (node.level === "CATEGORY" && node.name.trim().toLowerCase() === categoryNameLower) {
     matches.push(node);
   }
   for (let i = 0; i < node.children.length; i++) {
@@ -48,6 +48,6 @@ export function searchCategoryRecursive(
 ): TimedResult<HierarchyNode[]> {
   const start = performance.now();
   const matches: HierarchyNode[] = [];
-  collectByCategory(node, categoryName.toLowerCase(), matches);
+  collectByCategory(node, categoryName.trim().toLowerCase(), matches);
   return { result: matches, durationMs: performance.now() - start };
 }

@@ -62,7 +62,7 @@ export function TreeAndRecursionVisualizer() {
             onClick={handleAddSample}
             className="rounded-md border border-stone bg-surface px-3 py-1.5 text-xs font-medium text-foreground hover:bg-background"
           >
-            + Insert Genteng/Bakery (12)
+            + Insert Airlangga / Bakery (12)
           </button>
         </div>
 

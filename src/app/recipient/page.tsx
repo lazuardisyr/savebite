@@ -34,11 +34,29 @@ function sumBranchPortions(node: TreeNodeDTO): number {
   return total;
 }
 
-function TreeBranch({ node, depth = 0 }: { node: TreeNodeDTO; depth?: number }) {
+function TreeBranch({
+  node,
+  depth = 0,
+  selectedId,
+  onSelect,
+}: {
+  node: TreeNodeDTO;
+  depth?: number;
+  selectedId: string | null;
+  onSelect: (node: TreeNodeDTO) => void;
+}) {
   const total = sumBranchPortions(node);
+  const selected = selectedId === node.id;
   return (
     <div className={depth > 0 ? 'ml-4 border-l border-stone pl-3' : ''}>
-      <div className="flex items-center justify-between py-1 text-xs">
+      <button
+        type="button"
+        onClick={() => onSelect(node)}
+        aria-pressed={selected}
+        className={`flex w-full items-center justify-between gap-2 rounded px-1.5 py-1 text-left text-xs transition-colors ${
+          selected ? 'bg-terracotta/10 text-terracotta' : 'hover:bg-background'
+        }`}
+      >
         <span className="font-medium text-foreground">
           <span className="mr-1.5 font-mono text-[10px] uppercase text-foreground/50">
             {node.level}
@@ -48,29 +66,38 @@ function TreeBranch({ node, depth = 0 }: { node: TreeNodeDTO; depth?: number }) 
         <span className="rounded bg-background px-1.5 py-0.5 font-mono text-[11px] font-semibold text-terracotta">
           {total}
         </span>
-      </div>
+      </button>
       {node.children.map((child) => (
-        <TreeBranch key={child.id} node={child} depth={depth + 1} />
+        <TreeBranch
+          key={child.id}
+          node={child}
+          depth={depth + 1}
+          selectedId={selectedId}
+          onSelect={onSelect}
+        />
       ))}
     </div>
   );
 }
 
 export default function RecipientPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const dateLocale = locale === 'id' ? 'id-ID' : 'en-US';
   const [tree, setTree] = useState<TreeNodeDTO | null>(null);
   const [totalPortions, setTotalPortions] = useState(0);
   const [recursionMs, setRecursionMs] = useState<number | null>(null);
   const [items, setItems] = useState<FoodItemDTO[]>([]);
   const [categoryFilter, setCategoryFilter] = useState('');
+  const [nodeFilter, setNodeFilter] = useState<TreeNodeDTO | null>(null);
   const [matchedIds, setMatchedIds] = useState<string[] | null>(null);
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const loadData = useCallback(async (category: string) => {
-    const url = category
-      ? `/api/food?category=${encodeURIComponent(category)}`
-      : '/api/food';
+  const loadData = useCallback(async (category: string, nodeId: string) => {
+    const params = new URLSearchParams();
+    if (category) params.set('category', category);
+    if (nodeId) params.set('node', nodeId);
+    const url = params.size > 0 ? `/api/food?${params.toString()}` : '/api/food';
     const res = await fetch(url);
     if (res.ok) {
       const data = await res.json();
@@ -78,27 +105,44 @@ export default function RecipientPage() {
       setTotalPortions(data.treeMetrics?.totalAvailablePortions ?? 0);
       setRecursionMs(data.treeMetrics?.recursionExecMs ?? null);
       setItems(data.items ?? []);
-      setMatchedIds(data.treeMetrics?.categorySearch?.foodItemIds ?? null);
+      setMatchedIds(data.treeMetrics?.matchedIds ?? null);
     }
   }, []);
 
-  useEffect(() => {
-    loadData(categoryFilter);
-  }, [categoryFilter, loadData]);
+  const activeNodeId = nodeFilter?.id ?? '';
 
-  const handleClaim = async (foodItemId: string) => {
+  useEffect(() => {
+    loadData(categoryFilter, activeNodeId);
+  }, [categoryFilter, activeNodeId, loadData]);
+
+  const handleCategoryChange = (value: string) => {
+    setCategoryFilter(value);
+    setNodeFilter(null);
+    setMessage('');
+  };
+
+  const handleNodeSelect = (node: TreeNodeDTO) => {
+    setNodeFilter((current) => (current?.id === node.id ? null : node));
+    setCategoryFilter('');
+    setMessage('');
+  };
+
+  const handleClaim = async (item: FoodItemDTO) => {
     setMessage('');
     setLoading(true);
     try {
       const res = await fetch('/api/claims', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ foodItemId }),
+        body: JSON.stringify({ foodItemId: item.id }),
       });
       const data = await res.json();
+      if (res.status === 401) throw new Error(t.recipient.loginRequired);
       if (!res.ok) throw new Error(data.error || t.common.error);
-      setMessage(`Claimed into Priority Queue (enqueue: ${data.dsaMetrics.enqueueMs} ms)`);
-      await loadData(categoryFilter);
+      setMessage(
+        `${t.recipient.claimed}: "${item.title}" · ${data.dsaMetrics.enqueueMs} ${t.common.ms} (priority queue)`
+      );
+      await loadData(categoryFilter, activeNodeId);
     } catch (err) {
       setMessage(err instanceof Error ? err.message : t.common.error);
     } finally {
@@ -117,6 +161,7 @@ export default function RecipientPage() {
   let visiblePortions = 0;
   const categorySet = new Set<string>();
   for (const item of visibleItems) {
+    visiblePortions += item.portions;
     categorySet.add(item.category);
   }
 
@@ -147,7 +192,7 @@ export default function RecipientPage() {
         />
         <StatCard
           label={t.stats.totalPortions}
-          value={totalPortions}
+          value={visiblePortions}
           detail={t.stats.aggregation}
           accent
         />
@@ -175,7 +220,11 @@ export default function RecipientPage() {
             {t.recipient.treeTitle}
           </h2>
           {tree ? (
-            <TreeBranch node={tree} />
+            <TreeBranch
+              node={tree}
+              selectedId={nodeFilter?.id ?? null}
+              onSelect={handleNodeSelect}
+            />
           ) : (
             <p className="text-xs text-foreground/60">{t.common.loading}</p>
           )}
@@ -188,7 +237,7 @@ export default function RecipientPage() {
             </h2>
             <select
               value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
+              onChange={(e) => handleCategoryChange(e.target.value)}
               aria-label={t.recipient.filterCategory}
               className="rounded-md border border-stone bg-surface px-3 py-1.5 text-xs font-medium text-foreground focus:border-terracotta focus:outline-none"
             >
@@ -200,6 +249,30 @@ export default function RecipientPage() {
               ))}
             </select>
           </div>
+
+          {(categoryFilter || nodeFilter) && (
+            <div className="flex flex-wrap items-center gap-2 rounded-md border border-stone bg-background px-3 py-2 text-xs text-foreground/75">
+              <span className="font-mono text-[10px] uppercase text-foreground/45">
+                {t.recipient.activeFilter}
+              </span>
+              <span className="font-medium text-terracotta">
+                {nodeFilter ? `${nodeFilter.level} · ${nodeFilter.name}` : categoryFilter}
+              </span>
+              <span className="font-mono text-[10px] text-foreground/50">
+                {visibleItems.length} {t.recipient.availableItems.toLowerCase()}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setCategoryFilter('');
+                  setNodeFilter(null);
+                }}
+                className="ml-auto rounded border border-stone bg-surface px-2 py-0.5 font-mono text-[10px] text-foreground/60 transition-colors hover:border-terracotta hover:text-terracotta"
+              >
+                {t.recipient.clearFilter}
+              </button>
+            </div>
+          )}
 
           {visibleItems.length === 0 ? (
             <p className="rounded-lg border border-stone bg-surface p-6 text-sm text-foreground/60">
@@ -254,7 +327,10 @@ export default function RecipientPage() {
                       {item.locationNode?.name} ({item.locationNode?.district})
                     </p>
                     <p className="mt-2 font-mono text-[10px] text-foreground/55">
-                      {new Date(item.expiresAt).toLocaleString()}
+                      {new Date(item.expiresAt).toLocaleString(dateLocale, {
+                        dateStyle: 'medium',
+                        timeStyle: 'short',
+                      })}
                     </p>
 
                     <motion.button
@@ -262,7 +338,7 @@ export default function RecipientPage() {
                       whileTap={{ scale: 0.98 }}
                       type="button"
                       disabled={loading}
-                      onClick={() => handleClaim(item.id)}
+                      onClick={() => handleClaim(item)}
                       className="mt-4 w-full rounded-md bg-terracotta px-3 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                     >
                       {t.recipient.claimBtn}
