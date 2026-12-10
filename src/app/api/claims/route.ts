@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSessionUser } from '@/lib/auth';
+import { ensureFreshDemoData } from '@/lib/demo-data';
 import { ClaimPriorityQueue } from '@/lib/dsa/priority-queue';
 
 export async function GET() {
   try {
+    await ensureFreshDemoData();
+
     const rawClaims = await prisma.claimQueue.findMany({
       where: { status: 'QUEUED' },
       include: {

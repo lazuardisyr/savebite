@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { useI18n } from '@/lib/i18n/context';
 import { StatCard } from '@/components/ui/StatCard';
+import { ExpiryCountdown } from '@/components/ui/ExpiryCountdown';
 import { foodImageFor, onFoodImageError } from '@/lib/food-images';
 
 interface TreeNodeDTO {
@@ -81,8 +82,7 @@ function TreeBranch({
 }
 
 export default function RecipientPage() {
-  const { t, locale } = useI18n();
-  const dateLocale = locale === 'id' ? 'id-ID' : 'en-US';
+  const { t } = useI18n();
   const [tree, setTree] = useState<TreeNodeDTO | null>(null);
   const [totalPortions, setTotalPortions] = useState(0);
   const [recursionMs, setRecursionMs] = useState<number | null>(null);
@@ -326,12 +326,9 @@ export default function RecipientPage() {
                     <p className="mt-1 text-xs text-foreground/70">
                       {item.locationNode?.name} ({item.locationNode?.district})
                     </p>
-                    <p className="mt-2 font-mono text-[10px] text-foreground/55">
-                      {new Date(item.expiresAt).toLocaleString(dateLocale, {
-                        dateStyle: 'medium',
-                        timeStyle: 'short',
-                      })}
-                    </p>
+                    <div className="mt-2">
+                      <ExpiryCountdown expiresAt={item.expiresAt} />
+                    </div>
 
                     <motion.button
                       whileHover={{ scale: 1.015 }}

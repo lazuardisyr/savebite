@@ -289,6 +289,14 @@ export const dictionaries = {
       travelTime: 'Est. Travel Time',
       pathLabel: 'Optimal Node-to-Node Path',
     },
+    expiry: {
+      urgentPrefix: 'Urgent',
+      remainingPrefix: '',
+      leftSuffix: 'left',
+      expired: 'Expired',
+      hourUnit: 'h',
+      secondUnit: 's',
+    },
     common: {
       loading: 'Loading...',
       error: 'Something went wrong',
@@ -585,6 +593,14 @@ export const dictionaries = {
       distance: 'Total Jarak',
       travelTime: 'Estimasi Waktu',
       pathLabel: 'Jalur Optimal Node-ke-Node',
+    },
+    expiry: {
+      urgentPrefix: 'Mendesak',
+      remainingPrefix: 'Sisa',
+      leftSuffix: '',
+      expired: 'Kedaluwarsa',
+      hourUnit: 'j',
+      secondUnit: 'd',
     },
     common: {
       loading: 'Memuat...',

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { useI18n } from '@/lib/i18n/context';
 import { StatCard } from '@/components/ui/StatCard';
+import { ExpiryCountdown } from '@/components/ui/ExpiryCountdown';
 import { foodImageFor, onFoodImageError } from '@/lib/food-images';
 
 interface FoodItemDTO {
@@ -20,8 +21,7 @@ interface FoodItemDTO {
 const CATEGORIES = ['Bakery', 'Cooked Meals', 'Beverages', 'Produce', 'Pastry', 'Dairy'];
 
 export default function DonorPage() {
-  const { t, locale } = useI18n();
-  const dateLocale = locale === 'id' ? 'id-ID' : 'en-US';
+  const { t } = useI18n();
   const [items, setItems] = useState<FoodItemDTO[]>([]);
   const [execMs, setExecMs] = useState<number | null>(null);
   const [title, setTitle] = useState('');
@@ -318,13 +318,9 @@ export default function DonorPage() {
                       {item.portions} {t.common.portionsUnit} •{' '}
                       {item.locationNode?.name ?? 'Surabaya'}
                     </p>
-                    <p className="mt-auto border-t border-stone/70 pt-3 font-mono text-[10px] text-foreground/55">
-                      {t.donor.expiresAt}:{' '}
-                      {new Date(item.expiresAt).toLocaleString(dateLocale, {
-                        dateStyle: 'medium',
-                        timeStyle: 'short',
-                      })}
-                    </p>
+                    <div className="mt-auto border-t border-stone/70 pt-3">
+                      <ExpiryCountdown expiresAt={item.expiresAt} />
+                    </div>
                   </div>
                 </motion.div>
               ))}

@@ -331,7 +331,7 @@ async function main() {
       title: 'Artisan Sourdough & Croissant Box',
       category: 'Bakery',
       portions: 24,
-      expiresAt: expires(2),
+      expiresAt: expires(0.75),
       status: 'AVAILABLE',
       donorId: donor.id,
       locationNodeId: created.d1.id,

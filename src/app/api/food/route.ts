@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getSessionUser } from '@/lib/auth';
+import { ensureFreshDemoData } from '@/lib/demo-data';
 import { FoodLinkedList } from '@/lib/dsa/linked-list';
 import { DistributionTree, type HierarchyNode } from '@/lib/dsa/tree';
 import { countTotalPortionsRecursive, searchCategoryRecursive } from '@/lib/dsa/recursion';
@@ -23,6 +24,8 @@ export async function GET(req: NextRequest) {
   try {
     const categoryFilter = req.nextUrl.searchParams.get('category')?.trim() || null;
     const nodeFilter = req.nextUrl.searchParams.get('node')?.trim() || null;
+
+    await ensureFreshDemoData();
 
     const rawItems = await prisma.foodItem.findMany({
       include: {

@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { ClaimPriorityQueue } from '@/lib/dsa/priority-queue';
 import { useI18n } from '@/lib/i18n/context';
 import { foodImageFor, onFoodImageError } from '@/lib/food-images';
+import { ExpiryCountdown } from '@/components/ui/ExpiryCountdown';
 import {
-  formatCountdown,
   formatDistance,
   haversineKm,
 } from '@/lib/geo';
@@ -29,36 +29,6 @@ interface FeedItem {
 }
 
 const CENTRAL_HUB = { lat: -7.2996, lng: 112.7371 };
-
-function ExpiryClock({ expiresAt }: { expiresAt: string }) {
-  const { t } = useI18n();
-  const [remaining, setRemaining] = useState<number | null>(null);
-
-  useEffect(() => {
-    const update = () => setRemaining(new Date(expiresAt).getTime() - Date.now());
-    update();
-    const timer = setInterval(update, 1000);
-    return () => clearInterval(timer);
-  }, [expiresAt]);
-
-  if (remaining === null) {
-    return <span className="font-mono text-sm tabular-nums text-foreground/45">--:--:--</span>;
-  }
-  if (remaining <= 0) {
-    return <span className="font-mono text-xs font-semibold text-foreground/45">{t.home.feed.expired}</span>;
-  }
-
-  const urgent = remaining < 60 * 60 * 1000;
-  return (
-    <span
-      className={`font-mono text-sm font-semibold tabular-nums ${
-        urgent ? 'text-terracotta' : 'text-foreground'
-      }`}
-    >
-      {formatCountdown(remaining)}
-    </span>
-  );
-}
 
 export function RescueFeed() {
   const { t } = useI18n();
@@ -280,7 +250,7 @@ export function RescueFeed() {
                         {t.home.feed.expiresIn}
                       </p>
                       <div className="mt-0.5">
-                        <ExpiryClock expiresAt={item.expiresAt} />
+                        <ExpiryCountdown expiresAt={item.expiresAt} />
                       </div>
                     </div>
                     <button

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useI18n } from '@/lib/i18n/context';
 import { StatCard } from '@/components/ui/StatCard';
+import { ExpiryCountdown } from '@/components/ui/ExpiryCountdown';
 import { SurabayaMap } from '@/components/map/SurabayaMap';
 
 interface ClaimItemDTO {
@@ -35,8 +36,7 @@ interface DijkstraResultDTO {
 }
 
 export default function CourierPage() {
-  const { t, locale } = useI18n();
-  const dateLocale = locale === 'id' ? 'id-ID' : 'en-US';
+  const { t } = useI18n();
   const [claims, setClaims] = useState<ClaimItemDTO[]>([]);
   const [queueMs, setQueueMs] = useState<number | null>(null);
   const [nodes, setNodes] = useState<LocationNodeDTO[]>([]);
@@ -217,12 +217,10 @@ export default function CourierPage() {
                       {t.common.portionsUnit})
                     </p>
                   </div>
-                  <span className="font-mono text-[11px] text-foreground/60">
-                    {new Date(claim.expiresAt).toLocaleTimeString(dateLocale, {
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })}
-                  </span>
+                  <ExpiryCountdown
+                    expiresAt={claim.expiresAt}
+                    className="shrink-0 items-end text-right"
+                  />
                 </div>
               ))}
             </div>
