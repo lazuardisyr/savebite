@@ -16,11 +16,11 @@ Proyek ini dikembangkan untuk memenuhi Tugas Proyek Akhir mata kuliah **Struktur
 
 ## Anggota Kelompok & Pembimbing
 
-| No | Nama Mahasiswa | NIM | Peran Utama |
-| :--- | :--- | :--- | :--- |
-| 1 | Wafa Kasyifa Al Izza | `25050974099` | |
-| 2 | Adena Fitria Nadya Jasmine | `25050974092` | |
-| 3 | Lazuardi Syahrul Ramadhan | `25050974088` | |
+| No | Nama Mahasiswa | NIM |
+| :--- | :--- | :--- |
+| 1 | Wafa Kasyifa Al Izza | `25050974099` |
+| 2 | Adena Fitria Nadya Jasmine | `25050974092` |
+| 3 | Lazuardi Syahrul Ramadhan | `25050974088` |
 
 **Dosen Pengampu:** `Muhammad Sonhaji Akbar, S.Pd., M.Kom.`
 
@@ -44,7 +44,7 @@ Seluruh konsep struktur data diimplementasikan secara eksplisit menggunakan Type
 ## Ekosistem Multi-Peran & Fitur Aplikasi
 
 1. **Portal Autentikasi Split-Screen & Bilingual (`EN` / `ID`):**
-   - Menyediakan *1-Click Demo Login* untuk menguji ketiga peran secara langsung, formulir registrasi pengguna baru ke database PostgreSQL, serta pengalih bahasa instan Inggris–Indonesia di bilah navigasi.
+   - Menyediakan pemilihan peran interaktif (`DONOR`, `RECIPIENT`, `COURIER_ADMIN`) dengan alur login & pendaftaran manual (kredensial uji standar: `donor@gmail.com`, `recipient@gmail.com`, `courier@gmail.com` dengan kata sandi `12345678`), pengalih bahasa instan Inggris–Indonesia (`EN` / `ID`), serta *live countdown timer* kedaluwarsa dengan *auto-refresh demo window*.
 2. **Mitra Donatur (`DONOR`):**
    - Formulir pencatatan surplus pangan (nama paket, jumlah porsi, kategori, batas jam kedaluwarsa, serta input URL gambar opsional dengan *auto-fallback* visual kategori), manajemen stok aktif via *Doubly Linked List*, dan tombol *Undo Last Action* berbasis *LIFO Stack*.
 3. **Penerima Manfaat (`RECIPIENT`):**
@@ -99,3 +99,11 @@ Buka `http://localhost:3000` di browser.
 | Filter wilayah kecamatan hingga kategori makanan | `DistributionTree` & `recursion.ts` | Fungsi rekursif menjumlahkan total porsi dari seluruh simpul daun ke simpul induk secara akurat. | Terverifikasi |
 | Kalkulasi rute penjemputan Restoran -> Panti Asuhan | `DistributionGraph` (`dijkstra`) | Sistem menemukan urutan simpul dengan total jarak (km) terpendek dan menggambar rute kurir di peta Surabaya. | Terverifikasi |
 | Uji beban simulasi dataset $N = 50, 200, 1000$ | `/dsa-lab` Benchmark Runner | Waktu eksekusi (`ms`) tercatat konsisten dengan pertumbuhan kompleksitas Big-O dan berhasil diunduh ke CSV/JSON. | Terverifikasi |
+
+---
+
+## Tumpukan Teknologi & Sumber Data
+
+- **Frontend & Framework:** Next.js 16 (App Router), React, TypeScript, Tailwind CSS v4, Motion (Framer Motion), Lenis.
+- **Pemetaan & Routing:** Leaflet.js, OpenStreetMap Tiles, Open Source Routing Machine (OSRM), formula Haversine.
+- **Backend & Database:** Next.js Route Handlers, Prisma ORM, PostgreSQL (Neon Serverless).
